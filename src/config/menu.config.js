@@ -1,25 +1,20 @@
-// src/config/menu.config.js
-
-// In a real app, you would import icons from a library like lucide-react,
-// but for now, we'll use simple string placeholders.
-const HomeIcon = () => '🏠';
-const EditorIcon = () => '✍️';
-const SettingsIcon = () => '⚙️';
-const TwoFAIcon = () => '🛡️';
-const UsersIcon = () => '👥';
-const AesIcon = () => '🔒';
+import { Home, Lock, FileKey2 } from 'lucide-react';
 
 export const MENU_SIDEBAR = [
   {
     title: 'Home',
-    icon: HomeIcon,
+    icon: Home, // Use the component directly
     path: '/',
     exact: true,
   },
-{
-    title: 'AES Simulation', // New menu item
-    icon: AesIcon,
+  {
+    title: 'AES Simulation',
+    icon: Lock, // Professional lock icon
     path: '/aes-simulation',
   },
-
+  {
+    title: 'File Encryption',
+    icon: FileKey2, // Icon representing file and key security
+    path: '/file-crypto',
+  },
 ];
