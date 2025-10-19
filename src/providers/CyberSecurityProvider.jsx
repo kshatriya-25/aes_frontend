@@ -1,3 +1,4 @@
+// src/providers/CyberSecurityProvider.jsx
 import React, { useEffect } from 'react';
 
 export function CyberSecurityProvider({ children }) {

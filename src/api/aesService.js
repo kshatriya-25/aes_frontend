@@ -1,6 +1,6 @@
-// src/api/aesService.js
 import apiClient from './apiClient';
 
-export const simulateAes = (plaintext, key) => {
-  return apiClient.post('/api/aes/simulate', { plaintext, key });
+export const runAesSimulation = async ({ plaintext, key }) => {
+  const response = await apiClient.post('/api/aes/simulate', { plaintext, key });
+  return response.data;
 };
