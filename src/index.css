@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  body {
+    background-color: #0a192f;
+  }
+}
+
 @layer utilities {
   /* Fade-in animation */
   @keyframes fade-in-up {

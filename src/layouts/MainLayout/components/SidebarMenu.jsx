@@ -30,7 +30,7 @@ function RecursiveMenu({ items, collapsed }) {
           {item.children ? (
             // Renders a collapsible submenu
             <AccordionMenuItem value={item.title}>
-              <AccordionMenuTrigger className={cn('w-full p-2 rounded-md hover:bg-gray-100', isActive(item) && 'font-bold')}>
+              <AccordionMenuTrigger className={cn('w-full p-2 rounded-md hover:bg-cyan-900/30 text-cyan-300', isActive(item) && 'font-bold bg-cyan-900/50')}>
                 <div className="flex items-center gap-3">
                   {item.icon && <item.icon className="size-5 flex-shrink-0" />}
                   <span className={cn('transition-opacity duration-200', collapsed ? 'opacity-0' : 'opacity-100')}>
@@ -38,7 +38,7 @@ function RecursiveMenu({ items, collapsed }) {
                   </span>
                 </div>
               </AccordionMenuTrigger>
-              <AccordionMenuContent className={cn('pl-8 transition-all', collapsed ? 'hidden' : 'block')}>
+              <AccordionMenuContent className={cn('pl-8 transition-all text-cyan-300', collapsed ? 'hidden' : 'block')}>
                 <RecursiveMenu items={item.children} collapsed={collapsed} />
               </AccordionMenuContent>
             </AccordionMenuItem>
@@ -47,8 +47,8 @@ function RecursiveMenu({ items, collapsed }) {
             <Link
               to={item.path || '#'}
               className={cn(
-                'flex items-center gap-3 p-2 rounded-md hover:bg-gray-100 w-full',
-                isActive(item) ? 'bg-blue-100 text-blue-600 font-bold' : 'text-gray-700'
+                'flex items-center gap-3 p-2 rounded-md hover:bg-cyan-900/30 w-full text-cyan-300',
+                isActive(item) ? 'bg-cyan-900/50 text-cyan-100 font-bold' : 'text-cyan-300'
               )}
             >
               {item.icon && <item.icon className="size-5 flex-shrink-0" />}

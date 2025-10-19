@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { SimulationHeader } from './components/SimulationHeader';
@@ -10,76 +10,6 @@ export function AesSimulationPage() {
   const [secretKey, setSecretKey] = useState('ThisIsASecretKey');
   const [simulationSteps, setSimulationSteps] = useState([]);
   const [currentStep, setCurrentStep] = useState(0);
-
-  // Particle animation effect
-  useEffect(() => {
-    console.log('Initializing particle system');
-    
-    // Create multiple particles
-    const particles = [];
-    const particleCount = 150; // Increased particle count
-    
-    for (let i = 0; i < particleCount; i++) {
-      const particle = document.createElement('div');
-      particle.style.cssText = `
-        position: fixed;
-        width: ${Math.random() * 4 + 2}px;
-        height: ${Math.random() * 4 + 2}px;
-        background: #00ffff;
-        border-radius: 50%;
-        top: ${Math.random() * 100}%;
-        left: ${Math.random() * 100}%;
-        z-index: 10;
-        box-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff;
-        opacity: ${Math.random() * 0.7 + 0.3};
-      `;
-      document.body.appendChild(particle);
-      
-      particles.push({
-        element: particle,
-        x: parseFloat(particle.style.left),
-        y: parseFloat(particle.style.top),
-        speedX: (Math.random() - 0.5) * 0.5,
-        speedY: (Math.random() - 0.5) * 0.5,
-        size: parseFloat(particle.style.width),
-      });
-    }
-    
-    // Animation loop
-    let animationId;
-    const animate = () => {
-      particles.forEach(particle => {
-        // Update position
-        particle.x += particle.speedX;
-        particle.y += particle.speedY;
-        
-        // Boundary checks with wrapping
-        if (particle.x > 100) particle.x = 0;
-        if (particle.x < 0) particle.x = 100;
-        if (particle.y > 100) particle.y = 0;
-        if (particle.y < 0) particle.y = 100;
-        
-        // Apply new position
-        particle.element.style.left = `${particle.x}%`;
-        particle.element.style.top = `${particle.y}%`;
-      });
-      
-      animationId = requestAnimationFrame(animate);
-    };
-    
-    animate();
-    
-    // Cleanup
-    return () => {
-      console.log('Cleaning up particle system');
-      cancelAnimationFrame(animationId);
-      particles.forEach(particle => {
-        if (particle.element.parentNode) {
-          particle.element.parentNode.removeChild(particle.element);
-        }
-      });
-    };
-  }, []);
 
   const aesMutation = useMutation({
     mutationFn: () => {
@@ -122,7 +52,7 @@ export function AesSimulationPage() {
   return (
     <div className="relative min-h-screen overflow-hidden text-white font-mono bg-black">
       <div className="fixed top-0 left-0 w-full h-full z-0 bg-[#0a192f] overflow-hidden"></div>
-      <div className="relative z-20 max-w-7xl mx-auto p-8 border border-cyan-500/30 rounded-xl shadow-[0_0_30px_rgba(0,255,255,0.2)] backdrop-blur-md bg-black/40">
+      <div className="relative z-10 max-w-7xl mx-auto p-8 border border-cyan-500/30 rounded-xl shadow-[0_0_30px_rgba(0,255,255,0.2)] backdrop-blur-md bg-black/40">
         <SimulationHeader />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <InputSection

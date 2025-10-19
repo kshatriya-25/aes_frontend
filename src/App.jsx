@@ -5,6 +5,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider } from './providers/AuthProvider'; 
 import { SettingsProvider } from './providers/SettingsProvider';
+import { CyberSecurityProvider } from './providers/CyberSecurityProvider';
 
 // Create the client instance
 const queryClient = new QueryClient();
@@ -16,7 +17,9 @@ export function App() {
       <BrowserRouter>
         <AuthProvider> 
           <SettingsProvider>
-            <AppRouting />
+            <CyberSecurityProvider>
+              <AppRouting />
+            </CyberSecurityProvider>
           </SettingsProvider>
         </AuthProvider>
       </BrowserRouter>

@@ -12,7 +12,7 @@ export function MainLayout() {
   const collapsed = settings.layouts.MainLayout.sidebarCollapse;
 
   return (
-    <div className="flex h-screen bg-gray-50">
+    <div className="flex h-screen bg-[#0a192f]">
       {/* 
         The Sidebar is a direct child of the flex container.
         Its own internal classes will handle its width and collapsing state.

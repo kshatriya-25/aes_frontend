@@ -29,13 +29,13 @@ export function LoginPage() {
   }
 };
   return (
-    <div className="flex items-center justify-center h-screen bg-gray-100">
-      <form onSubmit={handleSubmit} className="p-8 bg-white rounded shadow-md w-96">
-        <h2 className="text-2xl font-bold mb-4">Login</h2>
+    <div className="flex items-center justify-center h-screen bg-[#0a192f]">
+      <form onSubmit={handleSubmit} className="p-8 bg-[#0a192f] rounded border border-cyan-500/30 shadow-[0_0_30px_rgba(0,255,255,0.2)] w-96">
+        <h2 className="text-2xl font-bold mb-4 text-cyan-400">🔒 CyberSec Login</h2>
         {error && <p className="text-red-500 mb-4">{error}</p>}
-        <input type="text" value={username} onChange={e => setUsername(e.target.value)} placeholder="Username" className="w-full p-2 mb-4 border rounded" />
-        <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Password" className="w-full p-2 mb-4 border rounded" />
-        <button type="submit" className="w-full p-2 bg-blue-500 text-white rounded">Login</button>
+        <input type="text" value={username} onChange={e => setUsername(e.target.value)} placeholder="Username" className="w-full p-2 mb-4 border border-cyan-500/30 rounded bg-[#0a192f] text-cyan-300 placeholder-cyan-500/50" />
+        <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Password" className="w-full p-2 mb-4 border border-cyan-500/30 rounded bg-[#0a192f] text-cyan-300 placeholder-cyan-500/50" />
+        <button type="submit" className="w-full p-2 bg-cyan-900 hover:bg-cyan-800 text-cyan-400 rounded border border-cyan-500/30 shadow-[0_0_10px_rgba(0,255,255,0.2)]">Login</button>
       </form>
     </div>
   );
