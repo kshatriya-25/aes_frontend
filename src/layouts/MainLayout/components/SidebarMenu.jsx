@@ -10,16 +10,14 @@ import {
     AccordionMenuContent,
 } from '@/components/ui/AccordionMenu';
 
-// This is our recursive menu rendering component
+
 function RecursiveMenu({ items, collapsed }) {
   const { pathname } = useLocation();
 
-  // Helper to check if a link should be considered "active"
   const isActive = (item) => {
     if (item.exact) {
       return pathname === item.path;
     }
-    // For parent items, check if the current path starts with the item's path
     return item.path && pathname.startsWith(item.path);
   };
 
@@ -66,7 +64,6 @@ function RecursiveMenu({ items, collapsed }) {
 export function SidebarMenu({ collapsed }) {
   const { pathname } = useLocation();
 
-  // Determine which accordion sections should be open by default
   const openSections = MENU_SIDEBAR
     .filter(item => item.children?.some(child => child.path && pathname.startsWith(child.path)))
     .map(item => item.title);

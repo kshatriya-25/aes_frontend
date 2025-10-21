@@ -6,7 +6,7 @@ import { SimulationArea } from './components/SimulationArea';
 import { runAesSimulation, runAesDecryption } from '@/api/aesService';
 
 export function AesSimulationPage() {
-  const [mode, setMode] = useState('encrypt'); // 'encrypt' or 'decrypt'
+  const [mode, setMode] = useState('encrypt');
   const [inputText, setInputText] = useState('This is a test!!');
   const [secretKey, setSecretKey] = useState('Thats my Kung Fu');
   const [simulationSteps, setSimulationSteps] = useState([]);
@@ -72,11 +72,11 @@ export function AesSimulationPage() {
   };
 
   const handleRun = () => {
-    validateAndRun((data) => setCurrentStep(0)); // Start from step 0
+    validateAndRun((data) => setCurrentStep(0)); 
   };
 
   const handleRunAndComplete = () => {
-    validateAndRun((data) => setCurrentStep(data.steps.length - 1)); // Jump to final step
+    validateAndRun((data) => setCurrentStep(data.steps.length - 1));
   };
 
   const handleNext = () => {

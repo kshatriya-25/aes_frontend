@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 
 export function ParticleBackground() {
-  // Simple single particle for testing
+
   const particle = {
     id: 1,
     posX: 50,

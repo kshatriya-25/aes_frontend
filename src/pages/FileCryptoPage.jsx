@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { processFile } from '@/api/cryptoService'; // Import our new service
+import { processFile } from '@/api/cryptoService'; 
 
 export function FileCryptoPage() {
   const [mode, setMode] = useState('encrypt');

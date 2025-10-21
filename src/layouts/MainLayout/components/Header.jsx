@@ -2,17 +2,16 @@
 
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/providers/AuthProvider';
-// No longer need useSettings or ChevronFirst
+
 
 export function Header() {
   const { user, handleLogout } = useAuth();
-  // The toggleSidebar function is now gone from here
+ 
 
   return (
     <header className="bg-[#0a192f] p-4 flex justify-between items-center border-b border-cyan-500/30 h-16">
-      {/* The empty div on the left is a placeholder for a mobile menu button or breadcrumbs */}
       <div>
-         {/* Mobile Menu Toggle would go here */}
+         
       </div>
       
       <div className="flex items-center gap-4">

@@ -11,8 +11,7 @@ export function Sidebar() {
   return (
     <aside className={cn(
         'bg-[#0a192f] border-r border-cyan-500/30 flex-shrink-0 flex flex-col z-20 transition-all duration-300',
-        // --- Desktop classes ---
-        'hidden lg:flex', // Hide on mobile by default
+        'hidden lg:flex',
         collapsed ? 'w-20' : 'w-64'
     )}>
         <SidebarHeader />

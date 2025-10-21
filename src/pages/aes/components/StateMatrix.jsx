@@ -1,6 +1,5 @@
 import React from 'react';
 
-// This function converts a flat list of 16 hex strings into a 4x4 transposed matrix for display
 const formatMatrix = (data) => {
   const matrix = Array(4).fill(null).map(() => Array(4));
   for (let i = 0; i < 16; i++) {

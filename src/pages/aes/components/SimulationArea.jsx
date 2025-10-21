@@ -13,8 +13,6 @@ const unpadAndDecode = (hexArray) => {
 
   const paddingValue = bytes[bytes.length - 1];
   
-  // A simple check for PKCS#7 padding. If the last byte is a valid padding value
-  // and all the preceding padding bytes match, we strip it.
   if (paddingValue > 0 && paddingValue <= 16) {
     const paddingStart = bytes.length - paddingValue;
     const potentialPadding = bytes.slice(paddingStart);
@@ -22,12 +20,10 @@ const unpadAndDecode = (hexArray) => {
 
     if (isValidPadding) {
       const unpaddedBytes = bytes.slice(0, paddingStart);
-      // Use TextDecoder for robust UTF-8 decoding.
       return new TextDecoder("utf-8", { fatal: true }).decode(new Uint8Array(unpaddedBytes));
     }
   }
 
-  // If not valid padding, decode the whole block (for the 16-byte unpadded case)
   return new TextDecoder("utf-8", { fatal: true }).decode(new Uint8Array(bytes));
 };
 
